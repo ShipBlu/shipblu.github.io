@@ -242,12 +242,16 @@ where `<request-body>` is the same as the used in the `POST` request.
 
 ### Print Shipping Labels
 
+At this point, you can send order tracking numbers and format type 
+as query parameter to recieve shipping label as PDF file or HTML code.
 ```
 curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -H 'Content-Type: application/json' -X GET 'https://api.staging.shipblu.com/api/v1/orders/shipping-label-pdf/' -o labels.pdf -d '{
     "tracking_numbers" : ["123456789", "987654321"]
 }'
 ```
-
+Query Params
+tracking_numbers : 1900041056,1305915278,2154502874,1854317558
+format_type : "html" or "PDF".Default value is PDF.
 ### Other Orders
 
 Returns, exchanges and cash collection orders follow the same scheme.
