@@ -251,7 +251,7 @@ curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -H 'Content-Type: application/js
 ```
 Query Params
 tracking_numbers : 1900041056,1305915278,2154502874,1854317558
-format_type : "html" or "PDF".Default value is PDF.
+format_type : "html" or "pdf".Default value is pdf.
 ### Other Orders
 
 Returns, exchanges and cash collection orders follow the same scheme.
