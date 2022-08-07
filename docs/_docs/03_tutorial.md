@@ -245,7 +245,7 @@ where `<request-body>` is the same as the used in the `POST` request.
 Our APIs support retrieving the shipping label in two formats: `pdf` and `html`
 
 ```
-curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -H 'Content-Type: application/json' -X GET 'https://api.staging.shipblu.com/api/v1/orders/shipping-label/?tracking_numbers=12345,12345,12345&format=pdf'
+curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -H 'Content-Type: application/json' -X GET 'https://api.staging.shipblu.com/api/v1/orders/shipping-label/?tracking_numbers=12345,12345,12345&type=pdf'
 ```
 
 When you send `?format=pdf` as a query parameter, the response is a single PDF
