@@ -259,6 +259,9 @@ the shipping label.
 You can have all of them printed sequentially in a single page by injecting our label
 in between the labels you generate from your end.
 
+When you send `?format=html&minimized=True` as a query parameters, the response is a
+json contain 'packages' as list each item contain `<div>` has a logo, bar-code for 
+'package id' and Qr-code, you can inject inside your HTML code of a page.
 ### Other Orders
 
 Returns, exchanges and cash collection orders follow the same scheme.
