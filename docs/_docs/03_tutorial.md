@@ -259,6 +259,10 @@ the shipping label.
 You can have all of them printed sequentially in a single page by injecting our label
 in between the labels you generate from your end.
 
+When you send `?format=html&minimized=true` as a query parameters, the response is a
+json that contains “packages” as a list where each item is a minimized `<div></div>`
+for the the operational parameters of the shipping labels. You may use this option
+when merging your own shipping label with ours.
 ### Other Orders
 
 Returns, exchanges and cash collection orders follow the same scheme.
