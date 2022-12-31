@@ -23,13 +23,13 @@ In this tutorial we will tell a story of a merchant who wants to integrate their
 
 The first question is "Where does ShipBlu operate?" To answer this question, you can explore what governorates we cover:
 
-```
-$ curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/governorates/
+```Shell
+curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/governorates/
 ```
 
 The response gives you back a list of governorates that are covered by ShipBlu Service.
 
-```
+```JSON
 [
     {
         "id": 1,
@@ -55,13 +55,13 @@ The response gives you back a list of governorates that are covered by ShipBlu S
 
 In each governorate, you can list the cities under it using:
 
-```
-$ curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/governorates/<governorate-id>/cities/
+```Shell
+curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/governorates/<governorate-id>/cities/
 ```
 
 The response gives you back a list of cities that are served in that governorate. For example, querying for Cairo will give you:
 
-```
+```JSON
 [
     {
         "id": 1,
@@ -98,13 +98,13 @@ The response gives you back a list of cities that are served in that governorate
 We divide each city to zones to ensure delivering packages within the customer's preferred delivery window.
 In order to get the zones of a city, call:
 
-```
-$ curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/cities/<city-id>/zones/
+```Shell
+curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/cities/<city-id>/zones/
 ```
 
 The response gives you back the list of zones covered in that city.
 
-```
+```JSON
 [
     {
         "id": 1,
@@ -127,13 +127,13 @@ We take it seriously to plan a package delivery on the exact day we promise to d
 
 In order to get the service levels for a governorate, you can use:
 
-```
-$ curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/service-availability/?governorate_id=<Governorate-ID>&subscription_id=<Subscription-ID>
+```Shell
+curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/service-availability/?governorate_id=<Governorate-ID>&subscription_id=<Subscription-ID>
 ```
 
 where `subscription_id` is retrieved from the merchant info. The response object looks like:
 
-```
+```JSON
 [
     {
         "governorate": {
@@ -167,7 +167,6 @@ For example, a governorate that has 2 service levels (e.g. Overnight and 2 Days)
   That's why we cannot return this as a flat list of available service levels and package sizes.
   If you want to flatten the result, use a functional programming transformation, such as `unique`, to get unique service levels and/or package sizes.
 
-
 ## Orders
 
 At this point, you are all set up to start creating orders on our system.
@@ -177,13 +176,13 @@ ShipBlu offers delivery, return, exchange and cash collection services.
 
 #### List
 
-```
-$ curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/delivery-orders/?limit=10
+```Shell
+curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/delivery-orders/?limit=10
 ```
 
 Response
 
-```
+```JSON
 {
     "count": Number,
     "next": "https://api.shipblu.com/api/v1/delivery-orders/?limit=10&offset=10",
@@ -202,13 +201,13 @@ Response
 
 #### Create
 
-```
-$ curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -H "Content-Type: application/json" -X POST -d '<request-body>' https://api.shipblu.com/api/v1/delivery-orders/
+```JSON
+curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -H "Content-Type: application/json" -X POST -d '<request-body>' https://api.shipblu.com/api/v1/delivery-orders/
 ```
 
 where `<request-body>` is:
 
-```
+```JSON
 {
     "customer": {
         "full_name": String,
@@ -233,41 +232,49 @@ Refer to the [API Reference](api-reference) for a full documentation on the othe
 
 #### Update
 
-```
-$ curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -H 'Content-Type: application/json' -d '<request-body>' -X PATCH https://api.shipblu.com/api/v1/delivery-orders/
+```Shell
+curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -H 'Content-Type: application/json' -d '<request-body>' -X PATCH https://api.shipblu.com/api/v1/delivery-orders/
 ```
 
 where `<request-body>` is the same as the used in the `POST` request.
 
-
-### Print Shipping Labels
+## Print Shipping Labels
 
 Our APIs support retrieving the shipping label in two formats: `pdf` and `html`
 
-```
+```Shell
 curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -H 'Content-Type: application/json' -X GET 'https://api.staging.shipblu.com/api/v1/orders/shipping-label/?tracking_numbers=12345,12345,12345&type=pdf'
 ```
 
+### PDF Labels
+
 When you send `?format=pdf` as a query parameter, the response is a single PDF
-file that contains all the shipping labels for all orders. 
+file that contains all the shipping labels for all orders.
+
 Note that if one order has multiple packages, you get multiple shipping labels.
 
+### HTML Labels
+
 When you send `?format=html` as a query parameter, the response is a single `<div>`
-element that you can inject inside your HTML code of a page. 
+element that you can inject inside your HTML code of a page.
+
 This is helpful in cases where your system generates a pick-and-pack label in addition to
-the shipping label. 
+the shipping label.
 You can have all of them printed sequentially in a single page by injecting our label
 in between the labels you generate from your end.
 
+### Minimized HTML Labels
+
+You may use this option when merging your own shipping label with ours.
+
 When you send `?format=html&minimized=true` as a query parameters, the response is a
 json that contains “packages” as a list where each item is a minimized `<div></div>`
-for the the operational parameters of the shipping labels. You may use this option
-when merging your own shipping label with ours.
+for the the operational parameters of the shipping labels.
+
 ### Other Orders
 
 Returns, exchanges and cash collection orders follow the same scheme.
 Please, refer to the complete API reference for detailed signatures.
-
 
 ## What's Next?
 
