@@ -245,7 +245,7 @@ where `<request-body>` is the same as the used in the `POST` request.
 Our APIs support retrieving the shipping label in two formats: `pdf` and `html`
 
 ```
-curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -H 'Content-Type: application/json' -X GET 'https://api.staging.shipblu.com/api/v1/orders/shipping-label/?tracking_numbers=12345,12345,12345&format=pdf'
+curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -H 'Content-Type: application/json' -X GET 'https://api.staging.shipblu.com/api/v1/orders/shipping-label/?tracking_numbers=12345,12345,12345&type=pdf'
 ```
 
 When you send `?format=pdf` as a query parameter, the response is a single PDF
@@ -259,6 +259,10 @@ the shipping label.
 You can have all of them printed sequentially in a single page by injecting our label
 in between the labels you generate from your end.
 
+When you send `?format=html&minimized=true` as a query parameters, the response is a
+json that contains “packages” as a list where each item is a minimized `<div></div>`
+for the the operational parameters of the shipping labels. You may use this option
+when merging your own shipping label with ours.
 ### Other Orders
 
 Returns, exchanges and cash collection orders follow the same scheme.
