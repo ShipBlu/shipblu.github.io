@@ -29,9 +29,9 @@ Follow the below steps to generate your API key.
     <div style="text-align:center"><img src="/assets/img/01_quick_start_login_form.png" /></div>
 
 
-2. <span style="color: #7453ee">Go to Account Settings</span>
+2. <span style="color: #7453ee">Go to Integrations</span>
     
-    After successfully logging in, click on the profile avatar and select Account Settings.<br />
+    After successfully logging in, click on the Integrations tab.<br />
 
     <div style="text-align:center"><img src="/assets/img/02_quick_start_avatar.png" /></div>
 
@@ -49,12 +49,13 @@ Follow the below steps to generate your API key.
 Let's start by testing your setup using `curl`.
 Open the terminal and execute the following command to get your merchant account info:
 
-```
-$ curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/merchants/
+```Shell
+curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/merchants/
 ```
 
 Response
-```
+
+```JSON
 {
     "count": 1,
     "next": null,
@@ -63,32 +64,6 @@ Response
         {
             "id": Number,
             "name": String,
-            "store_url": String,
-            "logo": String,
-            "store_phone": String,
-            "address": Object,
-            "store_email": String,
-            "status": String,
-            "cash_processing_fees": Number,
-            "cash_processing_fees_max": Number,
-            "cash_processing_percentage": Number,
-            "cash_processing_threshold": Number,
-            "subscription": Object,
-            "pickup_days": List,
-            "billing_days": List,
-            "pricing_lookup_delivery": Object,
-            "pricing_lookup_return": Object,
-            "pricing_lookup_exchange": Object,
-            "pricing_lookup_cash_collection": Object,
-            "pricing_lookup_rto": Object,
-            "refunds_enabled": Boolean,
-            "refunds_credit_limit": Number,
-            "cash_balance": Number,
-            "committed_volume": Number,
-            "account_manager": Object,
-            "sales": Object,
-            "age": String,
-            "force_scan_package_size_barcode": Boolean
         }
     ]
 }
@@ -96,6 +71,10 @@ Response
 
 **Congratulations!** Your are all set for integrating your app with our API!
 
+## Postman Collection
+
+You may download [this Postman collection](/assets/js/ShipBluAPI.json) to
+get started with the core functionalities (e.g. placing a delivery order).
 
 ## API Reference
 
