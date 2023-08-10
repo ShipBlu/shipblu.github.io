@@ -251,7 +251,7 @@ curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -H 'Content-Type: application/js
 When you send `?format=pdf` as a query parameter, the response is a single PDF
 file that contains all the shipping labels for all orders.
 
-Note that the API returns two labels per A4 page. You may choose to return one label per page by sending a parameter `?one_per_page=True` this only works for PDF labels.
+Note that the API returns two labels per A4 page. You may choose to return one label per page by sending a parameter `?one_per_page=True`. This only works for PDF labels.
 
 ### HTML Labels
 
