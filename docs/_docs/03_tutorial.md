@@ -252,6 +252,8 @@ When you send `?format=pdf` as a query parameter, the response is a single PDF
 file that contains all the shipping labels for all orders.
 
 Note that if one order has multiple packages, you get multiple shipping labels.
+There are two label per page but if you want to print one label per page,
+please send `?one_per_page=True`
 
 ### HTML Labels
 
