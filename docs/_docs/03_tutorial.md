@@ -1,3 +1,6 @@
+
+## Statuses
+
 ---
 layout: default
 title: Tutorial
@@ -6,122 +9,9 @@ description: "Tutorial on Using Our API"
 permalink: /tutorial
 ---
 
-<style>
-.point{
-    color: #0f81a2
-}
-.list{
-    color: #000
-}
-</style>
 
-# ShipBlu API Tutorial
-
-In this tutorial we will tell a story of a merchant who wants to integrate their online e-commerce store to our delivery service.
-
-## Geographic Availability
-
-The first question is "Where does ShipBlu operate?" To answer this question, you can explore what governorates we cover:
-
-```Shell
-curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/governorates/
-```
-
-The response gives you back a list of governorates that are covered by ShipBlu Service.
-
-```JSON
-[
-    {
-        "id": 1,
-        "name": "القاهرة - Cairo",
-        "code": "EGC"
-    },
-    {
-        "id": 2,
-        "name": "الاسكندرية - Alexandria",
-        "code": "EGALX"
-    },
-    ,
-    {
-        "id": 3,
-        "name": "الساحل الشمالي - North Coast",
-        "code": "EGSHL"
-    },
-    :
-    :
-    <response trimmed for clarity>
-]
-```
-
-In each governorate, you can list the cities under it using:
-
-```Shell
-curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/governorates/<governorate-id>/cities/
-```
-
-The response gives you back a list of cities that are served in that governorate. For example, querying for Cairo will give you:
-
-```JSON
-[
-    {
-        "id": 1,
-        "name": "القاهرة الجديدة - New Cairo",
-        "governorate": {
-            "id": 1,
-            "name": "القاهرة - Cairo",
-            "code": "EGC"
-        }
-    },
-    {
-        "id": 2,
-        "name": "وسط البلد - Downtown Cairo",
-        "governorate": {
-            "id": 1,
-            "name": "القاهرة - Cairo",
-            "code": "EGC"
-        }
-    },
-    {
-        "id": 3,
-        "name": "اكتوبر - October",
-        "governorate": {
-            "name": "الجيزة - Giza",
-            "code": "EGGZ"
-        }
-    }
-    :
-    :
-    <response trimmed for clarity>
-]
-```
-
-We divide each city to zones to ensure delivering packages within the customer's preferred delivery window.
-In order to get the zones of a city, call:
-
-```Shell
-curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/cities/<city-id>/zones/
-```
-
-The response gives you back the list of zones covered in that city.
-
-```JSON
-[
-    {
-        "id": 1,
-        "name": "التجمع الثالث - 3rd Settlement",
-    },
-    {
-        "id": 2,
-        "name": "التجمع الخامس - 5th Settlement",
-    }
-    :
-    :
-    <response trimmed for clarity>
-]
-```
-## Statuses
 | Status | Description |
-| ------ | ----------- |
+| :------ | :----------- |
 | CREATED | This status is assigned to the order when the order is created |
 | PICKUP_REQUESTED | This status is when the merchant allows ShipBlu to pick up the order by changing that status. |
 | RETURN_REQUESTED | This status is when the merchant allows ShipBlu to pick the return order from the customer by changing that status. |
