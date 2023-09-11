@@ -119,53 +119,26 @@ The response gives you back the list of zones covered in that city.
     <response trimmed for clarity>
 ]
 ```
-
-## Service Levels
-
-At ShipBlu, we strive to meet our service level agreements.
-We take it seriously to plan a package delivery on the exact day we promise to delivery the package on.
-
-In order to get the service levels for a governorate, you can use:
-
-```Shell
-curl -H 'Authorization: Api-Key <YOUR-API-KEY>' -X GET https://api.shipblu.com/api/v1/service-availability/?governorate_id=<Governorate-ID>&subscription_id=<Subscription-ID>
-```
-
-where `subscription_id` is retrieved from the merchant info. The response object looks like:
-
-```JSON
-[
-    {
-        "governorate": {
-            "id": 1,
-            "name": "القاهرة - Cairo"
-        },
-        "service_level": {
-            "id": 3,
-            "name": "2 Days",
-            "short_code": "2D",
-            "description": "2 Business Days"
-        },
-        "package_size": {
-            "id": 1,
-            "name": "Small Flyer (20x25cm)",
-            "short_code": "S-FLY",
-            "description": "Small Flyer (20x25cm)"
-        }
-    },
-    :
-    :
-    <response trimmed for clarity>
-]
-```
-
-This represents a list of service availability where each object contains a `governorate`, a `service_level` and a `package_size`.
-For example, a governorate that has 2 service levels (e.g. Overnight and 2 Days) and 2 package sizes (e.g. Small Flyer and Large Flyer) will return a list of 4 objects.
-
-> **Why are they separate?**
-  In some governorates, we are able to deliver mailers in a given service level, but large boxes take more time.
-  That's why we cannot return this as a flat list of available service levels and package sizes.
-  If you want to flatten the result, use a functional programming transformation, such as `unique`, to get unique service levels and/or package sizes.
+## Statuses
+| Status | Description |
+| ------ | ----------- |
+| CREATED | This status is assigned to the order when the order is created |
+| PICKUP_REQUESTED | This status is when the merchant allows ShipBlu to pick up the order by changing that status. |
+| RETURN_REQUESTED | This status is when the merchant allows ShipBlu to pick the return order from the customer by changing that status. |
+| PICKUP_RESCHEDULED | This status is assigned to the order when the order is created |
+| RETURN_ATTEMPTED | The customer agent tried to get the order from the customer but couldn't as well as giving a cause for the failed return. |
+| PICKED_UP | When the merchant agent has picked up the order from the merchant. |
+| IN_TRANSIT | This status means that this order is in the warehouse. |
+| EN_ROUTE | The order is moving from a warehouse to another warehouse. |
+| OUT_FOR_DELIVERY | The customer agent has taken the order from the warehouse and is delivering the order to the customer Today. |
+| OUT_FOR_RETURN | The merchant agent has taken the order from the warehouse and is returning the order to the merchant Today. |
+| DELIVERY_ATTEMPTED | The customer agent tried to deliver the order to the customer but couldn't as well as giving a cause for the failed delivery. |
+| RETURN_TO_ORIGIN | Happens automatically when the customer agent chooses one of the following options:<br>Customer refused to accept delivery.<br>Packaging does not follow ShipBlu guidelines.<br>Out Of Zone. |
+| RETURN_REFUSED | when the merchant agent tries to return the order to the merchant but the merchant refuses the return. |
+| RETURN_POSTPONED | when the merchant requests that the returns to postpone to the next day. |
+| DELIVERED | Happens when the order is delivered to the customer. |
+| RETURNED | Happens when the order is returned to the merchant. |
+| CANCELLED | when the merchant cancels the order when it is created. |
 
 ## Orders
 
