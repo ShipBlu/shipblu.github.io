@@ -120,25 +120,33 @@ The response gives you back the list of zones covered in that city.
 ]
 ```
 ## Statuses
-| Status | Description |
-|:------ |:----------- |
-| CREATED | This status is assigned to the order when the order is created |
-| PICKUP_REQUESTED | This status is when the merchant allows ShipBlu to pick up the order by changing that status. |
-| RETURN_REQUESTED | This status is when the merchant allows ShipBlu to pick the return order from the customer by changing that status. |
-| PICKUP_RESCHEDULED | This status is assigned to the order when the order is created |
-| RETURN_ATTEMPTED | The customer agent tried to get the order from the customer but couldn't as well as giving a cause for the failed return. |
-| PICKED_UP | When the merchant agent has picked up the order from the merchant. |
-| IN_TRANSIT | This status means that this order is in the warehouse. |
-| EN_ROUTE | The order is moving from a warehouse to another warehouse. |
-| OUT_FOR_DELIVERY | The customer agent has taken the order from the warehouse and is delivering the order to the customer Today. |
-| OUT_FOR_RETURN | The merchant agent has taken the order from the warehouse and is returning the order to the merchant Today. |
-| DELIVERY_ATTEMPTED | The customer agent tried to deliver the order to the customer but couldn't as well as giving a cause for the failed delivery. |
-| RETURN_TO_ORIGIN | Happens automatically when the customer agent chooses one of the following options:<br>Customer refused to accept delivery.<br>Packaging does not follow ShipBlu guidelines.<br>Out Of Zone. |
-| RETURN_REFUSED | when the merchant agent tries to return the order to the merchant but the merchant refuses the return. |
-| RETURN_POSTPONED | when the merchant requests that the returns to postpone to the next day. |
-| DELIVERED | Happens when the order is delivered to the customer. |
-| RETURNED | Happens when the order is returned to the merchant. |
-| CANCELLED | when the merchant cancels the order when it is created. |
+
+| head1        | head two          | three |
+|:-------------|:------------------|:------|
+| ok           | good swedish fish | nice  |
+| out of stock | good and plenty   | nice  |
+| ok           | good `oreos`      | hmm   |
+| ok           | good `zoute` drop | yumm  |
+
+| Status                | Description                                                                                                                   |
+|:------                |:-----------                                                                                                                   |
+| CREATED               | This status is assigned to the order when the order is created                                                                |
+| PICKUP_REQUESTED      | This status is when the merchant allows ShipBlu to pick up the order by changing that status.                                 |
+| RETURN_REQUESTED      | This status is when the merchant allows ShipBlu to pick the return order from the customer by changing that status.           |
+| PICKUP_RESCHEDULED    | This status is assigned to the order when the order is created                                                                |
+| RETURN_ATTEMPTED      | The customer agent tried to get the order from the customer but couldn't as well as giving a cause for the failed return.     |
+| PICKED_UP             | When the merchant agent has picked up the order from the merchant.                                                            |
+| IN_TRANSIT            | This status means that this order is in the warehouse.                                                                        |
+| EN_ROUTE              | The order is moving from a warehouse to another warehouse.                                                                    |
+| OUT_FOR_DELIVERY      | The customer agent has taken the order from the warehouse and is delivering the order to the customer Today.                  |
+| OUT_FOR_RETURN        | The merchant agent has taken the order from the warehouse and is returning the order to the merchant Today.                   |
+| DELIVERY_ATTEMPTED    | The customer agent tried to deliver the order to the customer but couldn't as well as giving a cause for the failed delivery. |
+| RETURN_TO_ORIGIN      | Happens automatically when the customer agent chooses one of the following options:<br>Customer refused to accept delivery.<br>Packaging does not follow ShipBlu guidelines.<br>Out Of Zone.                                                                                       |
+| RETURN_REFUSED        | when the merchant agent tries to return the order to the merchant but the merchant refuses the return.                        |
+| RETURN_POSTPONED      | when the merchant requests that the returns to postpone to the next day.                                                      |
+| DELIVERED             | Happens when the order is delivered to the customer.                                                                          |
+| RETURNED              | Happens when the order is returned to the merchant.                                                                           |
+| CANCELLED             | when the merchant cancels the order when it is created.                                                                       |
 
 ## Orders
 
