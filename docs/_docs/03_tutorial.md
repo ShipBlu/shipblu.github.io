@@ -121,19 +121,12 @@ The response gives you back the list of zones covered in that city.
 ```
 ## Statuses
 
-| head1        | head two          | three |
-|:-------------|:------------------|:------|
-| ok           | good swedish fish | nice  |
-| out of stock | good and plenty   | nice  |
-| ok           | good `oreos`      | hmm   |
-| ok           | good `zoute` drop | yumm  |
-
 | Status                | Description                                                                                                                   |
 |:------                |:-----------                                                                                                                   |
 | CREATED               | This status is assigned to the order when the order is created                                                                |
 | PICKUP_REQUESTED      | This status is when the merchant allows ShipBlu to pick up the order by changing that status.                                 |
 | RETURN_REQUESTED      | This status is when the merchant allows ShipBlu to pick the return order from the customer by changing that status.           |
-| PICKUP_RESCHEDULED    | This status is assigned to the order when the order is created                                                                |
+| PICKUP_RESCHEDULED    | This status is assigned to the order when the merchant reschedule the pick up of the order.                                   |
 | RETURN_ATTEMPTED      | The customer agent tried to get the order from the customer but couldn't as well as giving a cause for the failed return.     |
 | PICKED_UP             | When the merchant agent has picked up the order from the merchant.                                                            |
 | IN_TRANSIT            | This status means that this order is in the warehouse.                                                                        |
