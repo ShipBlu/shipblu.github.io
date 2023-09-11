@@ -121,7 +121,7 @@ The response gives you back the list of zones covered in that city.
 ```
 ## Statuses
 | Status | Description |
-| ------ | ----------- |
+|:------ |:----------- |
 | CREATED | This status is assigned to the order when the order is created |
 | PICKUP_REQUESTED | This status is when the merchant allows ShipBlu to pick up the order by changing that status. |
 | RETURN_REQUESTED | This status is when the merchant allows ShipBlu to pick the return order from the customer by changing that status. |
