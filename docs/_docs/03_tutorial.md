@@ -226,7 +226,15 @@ where `<request-body>` is:
     ]
 }
 ```
+The package_size is an integer value representing different sizes of flyers, categorized as follows:
 
+[1] Small Flyer (20x25cm): Packages assigned the value 1 correspond to the Small Flyer size, measuring 20x25 centimeters.
+
+[2] Medium Flyer (40x40cm): Packages designated with the value 2 indicate the Medium Flyer size, measuring 40x40 centimeters.
+
+[3] Large Flyer (45x50cm): Packages denoted by the value 3 signify the Large Flyer size, measuring 45x50 centimeters.
+
+[4] Extra Large Flyer (50x60cm): Packages represented by the value 4 denote the Extra Large Flyer size, measuring 50x60 centimeters.
 These are the minimum number of parameters that you need to send.
 Refer to the [API Reference](api-reference) for a full documentation on the other parameters you can set.
 
