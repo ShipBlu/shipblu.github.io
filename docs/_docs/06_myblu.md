@@ -17,11 +17,11 @@ No more missed deliveries or worrying about the safety of your package.
 
 ### Download Now
 
-[App Store](https://play.google.com/store/apps/details?id=com.shipblu.myblu){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[Google Play](https://apps.apple.com/us/app/myblu/id6469455066){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[App Store](https://apps.apple.com/us/app/myblu/id6469455066){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Google Play](https://play.google.com/store/apps/details?id=com.shipblu.myblu){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 
 
-#### Request to delete your account
+### Request to delete your account
 
 To request deletion of your account:
 
