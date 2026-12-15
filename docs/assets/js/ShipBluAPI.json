@@ -2,11 +2,39 @@
 	"info": {
 		"_postman_id": "e561dac9-cb13-4e11-82de-5502e8b0ac6c",
 		"name": "ShipBlu API",
-		"description": "This Docs are for ShipBlu API Developers/Consumers\n\nContact Support:\n Email: tech@shipblu.com",
+		"description": "ShipBlu API collection for merchants.\n\n1. Set the collection variable `apiKey` to `Api-Key <YOUR-API-KEY>` (Settings → Integrations → API key in the merchant app).\n2. `baseUrl` points to the sandbox (staging). Change it to https://api.shipblu.com/api/v1 for live orders.\n\nDocs: https://docs.shipblu.com\nSupport: tech@shipblu.com",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "21135343"
 	},
 	"item": [
+		{
+			"name": "Account",
+			"item": [
+				{
+					"name": "merchant info",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/merchants/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"merchants",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
 		{
 			"name": "Geography",
 			"item": [
@@ -349,6 +377,114 @@
 							]
 						}
 					]
+				},
+				{
+					"name": "Package Sizes",
+					"item": [
+						{
+							"name": "package-sizes list",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/package-sizes/?type=flyer",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"package-sizes",
+										""
+									],
+									"query": [
+										{
+											"key": "type",
+											"value": "flyer"
+										}
+									]
+								},
+								"description": "Sizes 1-4 (flyers) are the sizes accepted on orders."
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Pricing",
+			"item": [
+				{
+					"name": "quote delivery",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/pricing/orders/delivery/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pricing",
+								"orders",
+								"delivery",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"to_governorate\": 1,\n  \"packages\": [\n    1,\n    2\n  ],\n  \"cash_amount\": 450\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "quote cash collection",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/pricing/orders/cash-collection/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pricing",
+								"orders",
+								"cash-collection",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"to_governorate\": 1,\n  \"amount\": 1500\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
 				}
 			]
 		},
@@ -505,7 +641,7 @@
 									}
 								],
 								"url": {
-									"raw": "{{baseUrl}}/delivery-orders/?tracking_number=311594164636",
+									"raw": "{{baseUrl}}/delivery-orders/?limit=25&tracking_number=3112345678",
 									"host": [
 										"{{baseUrl}}"
 									],
@@ -515,11 +651,16 @@
 									],
 									"query": [
 										{
+											"key": "limit",
+											"value": "25"
+										},
+										{
 											"key": "tracking_number",
-											"value": "311594164636"
+											"value": "3112345678"
 										}
 									]
-								}
+								},
+								"description": "Cursor pagination: follow the `next` URL. Filters: tracking_number, merchant_order_reference, status, created_after, created_before, phone, search."
 							},
 							"response": [
 								{
@@ -640,11 +781,16 @@
 									{
 										"key": "Accept",
 										"value": "application/json"
+									},
+									{
+										"key": "Idempotency-Key",
+										"value": "{{$guid}}",
+										"description": "Optional. Reuse the same value when retrying the same order."
 									}
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"customer\": {\n    \"address\": {\n      \"line_1\": \"nulla dolor\",\n      \"line_2\": \"dolore in magna\",\n      \"zone\": 69\n    },\n    \"phone\": \"01 173318466544\",\n    \"full_name\": \"aliquip\",\n    \"email\": \"efGTPM9iKXf@QuewuAWDcmhkNbRN.cfa\",\n    \"secondary_phone\": \"01026231232\"\n  },\n  \"packages\": [\n    {\n      \"package_size\": 1,\n      \"description\": \"officia dolor sed veniam fugiat\",\n      \"fragile\": false\n    },\n    {\n      \"package_size\": 1,\n      \"description\": \"dolor consectetur dolor ipsum\",\n      \"fragile\": true\n    }\n  ],\n  \"cash_amount\": 100,\n  \"merchant_order_reference\": \"proident ex\"\n}",
+									"raw": "{\n  \"customer\": {\n    \"full_name\": \"Mona Ahmed\",\n    \"email\": \"mona@example.com\",\n    \"phone\": \"01012345678\",\n    \"secondary_phone\": \"01198765432\",\n    \"address\": {\n      \"line_1\": \"12 El Tahrir St.\",\n      \"line_2\": \"Building 4, Floor 2, Flat 7\",\n      \"zone\": 1\n    }\n  },\n  \"packages\": [\n    {\n      \"package_size\": 1,\n      \"description\": \"2 T-shirts\",\n      \"fragile\": false\n    },\n    {\n      \"package_size\": 2,\n      \"description\": \"Perfume\",\n      \"fragile\": true\n    }\n  ],\n  \"cash_amount\": 450,\n  \"declared_value\": 400,\n  \"merchant_order_reference\": \"ORDER-1001\",\n  \"order_notes\": \"Please call before delivery\",\n  \"is_customer_allowed_to_open_packages\": true\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -705,7 +851,7 @@
 								"method": "POST",
 								"header": [],
 								"url": {
-									"raw": "{{baseUrl}}/delivery-orders/request-pickup/",
+									"raw": "{{baseUrl}}/delivery-orders/request-pickup/?tracking_numbers=3112345678,3112345679",
 									"host": [
 										"{{baseUrl}}"
 									],
@@ -713,8 +859,15 @@
 										"delivery-orders",
 										"request-pickup",
 										""
+									],
+									"query": [
+										{
+											"key": "tracking_numbers",
+											"value": "3112345678,3112345679"
+										}
 									]
-								}
+								},
+								"description": "Without tracking_numbers, pickup is requested for EVERY order still in created."
 							},
 							"response": [
 								{
@@ -753,6 +906,39 @@
 									"body": ""
 								}
 							]
+						},
+						{
+							"name": "delivery-orders update",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/delivery-orders/123456/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"delivery-orders",
+										"123456",
+										""
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"cash_amount\": 500,\n  \"order_notes\": \"Customer asked for delivery after 5 pm\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							},
+							"response": []
 						}
 					]
 				},
@@ -1027,7 +1213,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"customer\": {\n    \"address\": {\n      \"line_1\": \"deserunt\",\n      \"line_2\": \"U\",\n      \"zone\": 69\n    },\n    \"phone\": \"+2013399 624832\",\n    \"full_name\": \"Excepteur dolor voluptate\",\n    \"email\": \"nykjA6PR@FkRgLXFikCHUyaKoMpGFQHASey.wclw\",\n    \"secondary_phone\": \"20475984769 435\"\n  },\n  \"packages\": [\n    {\n      \"package_size\": 1,\n      \"description\": \"mollit do cillum\",\n      \"fragile\": true\n    },\n    {\n      \"package_size\": 1,\n      \"description\": \"veniam id\",\n      \"fragile\": false\n    }\n  ],\n  \"cash_amount\": 47339896.81371993,\n  \"merchant_order_reference\": \"fugiat dolore velit \"\n}",
+									"raw": "{\n  \"customer\": {\n    \"full_name\": \"Mona Ahmed\",\n    \"email\": \"mona@example.com\",\n    \"phone\": \"01012345678\",\n    \"secondary_phone\": \"01198765432\",\n    \"address\": {\n      \"line_1\": \"12 El Tahrir St.\",\n      \"line_2\": \"Building 4, Floor 2, Flat 7\",\n      \"zone\": 1\n    }\n  },\n  \"packages\": [\n    {\n      \"package_size\": 1,\n      \"description\": \"Wrong size T-shirt\",\n      \"fragile\": false\n    }\n  ],\n  \"order_notes\": \"Customer is returning a T-shirt\",\n  \"cash_amount\": 0,\n  \"merchant_order_reference\": \"RETURN-1001\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1087,6 +1273,38 @@
 				{
 					"name": "exchanges",
 					"item": [
+						{
+							"name": "exchanges create (v2, standalone)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrlV2}}/exchanges/",
+									"host": [
+										"{{baseUrlV2}}"
+									],
+									"path": [
+										"exchanges",
+										""
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"customer\": {\n    \"full_name\": \"Mona Ahmed\",\n    \"email\": \"mona@example.com\",\n    \"phone\": \"01012345678\",\n    \"secondary_phone\": \"01198765432\",\n    \"address\": {\n      \"line_1\": \"12 El Tahrir St.\",\n      \"line_2\": \"Building 4, Floor 2, Flat 7\",\n      \"zone\": 1\n    }\n  },\n  \"packages\": [\n    {\n      \"package_size\": 1,\n      \"description\": \"T-shirt, size L\",\n      \"fragile\": false\n    }\n  ],\n  \"cash_amount\": 50,\n  \"merchant_order_reference\": \"EXCH-1001\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							},
+							"response": []
+						},
 						{
 							"name": "exchanges list",
 							"request": {
@@ -1172,7 +1390,7 @@
 							]
 						},
 						{
-							"name": "exchanges create",
+							"name": "exchanges create (v1, from existing order)",
 							"request": {
 								"method": "POST",
 								"header": [
@@ -1187,7 +1405,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"notes\": \"sit eiusmod est\",\n  \"order\": 65539616,\n  \"old_packages\": [\n    {\n      \"package_size\": -36538195,\n      \"description\": \"irure ut repre\",\n      \"fragile\": true\n    },\n    {\n      \"package_size\": -8069211,\n      \"description\": \"Duis sunt sint\",\n      \"fragile\": false\n    }\n  ],\n  \"service_level\": -3424988,\n  \"new_packages\": [\n    {\n      \"package_size\": 85127198,\n      \"description\": \"irure Ut fugiat\",\n      \"fragile\": false\n    },\n    {\n      \"package_size\": -32316992,\n      \"description\": \"exercitation non velit incididunt eiusmod\",\n      \"fragile\": true\n    }\n  ],\n  \"refund\": true,\n  \"refund_amount\": 77690642,\n  \"cash_amount\": -47703631.795019776\n}",
+									"raw": "{\n  \"order\": 123456,\n  \"old_packages\": [\n    {\n      \"package_size\": 1,\n      \"description\": \"T-shirt, size M\",\n      \"fragile\": false\n    }\n  ],\n  \"new_packages\": [\n    {\n      \"package_size\": 1,\n      \"description\": \"T-shirt, size L\",\n      \"fragile\": false\n    }\n  ],\n  \"cash_amount\": 0,\n  \"refund_amount\": 0,\n  \"notes\": \"Size exchange\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1427,7 +1645,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"customer\": {\n    \"address\": {\n      \"line_1\": \"dolor reprehenderit in\",\n      \"line_2\": \"fugiat consectetur amet laborum\",\n      \"zone\": 69\n    },\n    \"phone\": \"0133445106 56\",\n    \"full_name\": \"sint dolore\",\n    \"email\": \"mm7ASK@TqsAZJUtxxiTiip.ggrf\",\n    \"secondary_phone\": \"09614036693 34\"\n  },\n  \"amount\": -27257554.837643653\n}",
+									"raw": "{\n  \"customer\": {\n    \"full_name\": \"Mona Ahmed\",\n    \"email\": \"mona@example.com\",\n    \"phone\": \"01012345678\",\n    \"address\": {\n      \"line_1\": \"12 El Tahrir St.\",\n      \"line_2\": \"Building 4, Floor 2, Flat 7\",\n      \"zone\": 1\n    }\n  },\n  \"amount\": 1500\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1563,6 +1781,203 @@
 			]
 		},
 		{
+			"name": "Tracking & Status Changes",
+			"item": [
+				{
+					"name": "tracking history",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/tracking/?order=123456",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"tracking",
+								""
+							],
+							"query": [
+								{
+									"key": "order",
+									"value": "123456"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "cancel orders",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/tracking/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"tracking",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"order\": 123456,\n    \"status\": \"cancelled\"\n  }\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "Use order ids. Only possible before pickup."
+					},
+					"response": []
+				},
+				{
+					"name": "request pickup by order id",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/tracking/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"tracking",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"order\": 123456,\n    \"status\": \"pickup_requested\"\n  }\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "request return collection",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/tracking/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"tracking",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"order\": 123457,\n    \"status\": \"return_requested\"\n  }\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "request cash collection",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/tracking/cash-collections/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"tracking",
+								"cash-collections",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"cash_collection_request\": 240,\n    \"status\": \"collection_requested\"\n  }\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "cancel cash collection",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/tracking/cash-collections/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"tracking",
+								"cash-collections",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"cash_collection_request\": 240,\n    \"status\": \"cancelled\"\n  }\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
 			"name": "Shipping Label",
 			"item": [
 				{
@@ -1571,7 +1986,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/orders/shipping-label/?tracking_numbers=12970766381&type=pdf",
+							"raw": "{{baseUrl}}/orders/shipping-label/?tracking_numbers=3112345678&type=pdf",
 							"host": [
 								"{{baseUrl}}"
 							],
@@ -1583,7 +1998,7 @@
 							"query": [
 								{
 									"key": "tracking_numbers",
-									"value": "12970766381"
+									"value": "3112345678"
 								},
 								{
 									"key": "type",
@@ -1636,7 +2051,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/orders/shipping-label/?tracking_numbers=12970766381&type=html",
+							"raw": "{{baseUrl}}/orders/shipping-label/?tracking_numbers=3112345678&type=html",
 							"host": [
 								"{{baseUrl}}"
 							],
@@ -1648,7 +2063,7 @@
 							"query": [
 								{
 									"key": "tracking_numbers",
-									"value": "12970766381"
+									"value": "3112345678"
 								},
 								{
 									"key": "type",
@@ -1701,7 +2116,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/orders/shipping-label/?tracking_numbers=12970766381&type=html&minimized=true",
+							"raw": "{{baseUrl}}/orders/shipping-label/?tracking_numbers=3112345678&type=html&minimized=true",
 							"host": [
 								"{{baseUrl}}"
 							],
@@ -1713,7 +2128,7 @@
 							"query": [
 								{
 									"key": "tracking_numbers",
-									"value": "12970766381"
+									"value": "3112345678"
 								},
 								{
 									"key": "type",
@@ -1763,11 +2178,87 @@
 							"body": ""
 						}
 					]
+				},
+				{
+					"name": "orders shipping-label PDF one per page",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/orders/shipping-label/?tracking_numbers=3112345678&type=pdf&one_per_page=true",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders",
+								"shipping-label",
+								""
+							],
+							"query": [
+								{
+									"key": "tracking_numbers",
+									"value": "3112345678"
+								},
+								{
+									"key": "type",
+									"value": "pdf"
+								},
+								{
+									"key": "one_per_page",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "orders shipping-label thermal",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/orders/shipping-label/?tracking_numbers=3112345678&type=pdf&thermal=true",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders",
+								"shipping-label",
+								""
+							],
+							"query": [
+								{
+									"key": "tracking_numbers",
+									"value": "3112345678"
+								},
+								{
+									"key": "type",
+									"value": "pdf"
+								},
+								{
+									"key": "thermal",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		},
 		{
-			"name": "[OPTIONAL] Pickup/Return Points",
+			"name": "Pickup & Return Points",
 			"item": [
 				{
 					"name": "pickup-points list",
@@ -1906,6 +2397,183 @@
 					]
 				}
 			]
+		},
+		{
+			"name": "Webhooks",
+			"item": [
+				{
+					"name": "webhooks list",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/webhooks/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"webhooks",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "webhooks create",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/webhooks/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"webhooks",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"endpoint\": \"https://store.example.com/shipblu/webhook\",\n  \"subscribed_to\": [\n    \"picked_up\",\n    \"out_for_delivery\",\n    \"delivery_attempted\",\n    \"delivered\",\n    \"returned\",\n    \"cancelled\"\n  ],\n  \"headers\": \"{\\\"X-ShipBlu-Token\\\": \\\"a-long-random-value\\\"}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "`headers` is a JSON object encoded as a string."
+					},
+					"response": []
+				},
+				{
+					"name": "webhooks update",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/webhooks/42/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"webhooks",
+								"42",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"subscribed_to\": [\n    \"delivered\",\n    \"returned\"\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "webhooks delete",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/webhooks/42/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"webhooks",
+								"42",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "webhooks test",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/webhooks/42/test/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"webhooks",
+								"42",
+								"test",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"merchant_order_reference\": \"ORDER-1001\",\n  \"status\": \"delivered\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "webhooks delivery log",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/webhooks/42/events/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"webhooks",
+								"42",
+								"events",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
 		}
 	],
 	"auth": {
@@ -1913,7 +2581,7 @@
 		"apikey": [
 			{
 				"key": "value",
-				"value": "Api-Key XXXXXXXXXXXXXXXXXXXXX",
+				"value": "{{apiKey}}",
 				"type": "string"
 			},
 			{
@@ -1952,6 +2620,16 @@
 		{
 			"key": "baseUrl",
 			"value": "https://api.staging.shipblu.com/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "baseUrlV2",
+			"value": "https://api.staging.shipblu.com/api/v2",
+			"type": "string"
+		},
+		{
+			"key": "apiKey",
+			"value": "Api-Key <YOUR-API-KEY>",
 			"type": "string"
 		}
 	]

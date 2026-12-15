@@ -1,9 +1,10 @@
 ---
 layout: default
 title: myBlu
-nav_order: 5
-description: "myBlu App"
+nav_order: 10
+description: "myBlu: the shipment tracking app for your customers"
 permalink: /myblu
+last_modified_date: 2026-12-13
 ---
 # myBlu
 
@@ -20,6 +21,9 @@ No more missed deliveries or worrying about the safety of your package.
 [App Store](https://apps.apple.com/us/app/myblu/id6469455066){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Google Play](https://play.google.com/store/apps/details?id=com.shipblu.myblu){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 
+
+{: .tip }
+> Tell your customers about myBlu! They can track every ShipBlu delivery from your store, and from any other store that ships with ShipBlu, using only their phone number.
 
 ### Request to delete your account
 

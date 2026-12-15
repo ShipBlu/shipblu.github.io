@@ -30,15 +30,28 @@ url: ""
 twitter_username: _shipblu
 github_username:  shipblu
 
+# ShipBlu links used across the docs pages ({{ site.<name> }}).
+# Change a link here and every page picks it up.
+signup_url: "https://merchant.staging.shipblu.com/en/sign-up"
+production_signup_url: "https://business.shipblu.com/en/sign-up"
+sandbox_app_url: "https://merchant.staging.shipblu.com"
+production_app_url: "https://business.shipblu.com"
+sandbox_api_url: "https://api.staging.shipblu.com/api/v1"
+production_api_url: "https://api.shipblu.com/api/v1"
+swagger_url: "https://api.staging.shipblu.com/docs/"
+support_url: "https://support.shipblu.com/en/support/solutions"
+
 # Build settings
 remote_theme: just-the-docs/just-the-docs
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-redirect-from
 
 permalink: pretty
 exclude: ["node_modules/", "*.gemspec", "*.gem", "Gemfile", "Gemfile.lock",
   "package.json", "package-lock.json",  "script/", "LICENSE.txt", "lib/",
-  "bin/", "README.md", "Rakefile", "docs/tests/"
+  "bin/", "README.md", "Rakefile", "docs/tests/", "_docs/_site/"
 ]
 
 search_enabled: true
@@ -69,13 +82,30 @@ search:
 # Enable or disable heading anchors
 heading_anchors: true
 
+# Callouts: write {: .note } (or .tip, .important, .warning) on the line before a > quote block
+callouts:
+  important:
+    title: Important
+    color: blue
+  note:
+    title: Note
+    color: purple
+  tip:
+    title: Tip
+    color: green
+  warning:
+    title: Warning
+    color: red
+
 # Aux links for the upper right navigation
 aux_links:
+  "Sign up":
+    - "https://business.shipblu.com/en/sign-up"
   "ShipBlu on GitHub":
     - "//github.com/ShipBlu"
 
 # Makes Aux links open in a new tab. Default is false
-aux_links_new_tab: false
+aux_links_new_tab: true
 
 # Sort order for navigation links
 # nav_sort: case_insensitive # default, equivalent to nil
@@ -88,11 +118,11 @@ nav_sort: case_sensitive # Capital letters sorted before lowercase
 back_to_top: true
 back_to_top_text: "Back to top"
 
-footer_content: "Copyright &copy; 2021 ShipBlu Technology."
+footer_content: "Copyright &copy; 2021-2026 ShipBlu Technology."
 
 # Footer last edited timestamp
 last_edit_timestamp: true # show or hide edit time - page must have `last_modified_date` defined in the frontmatter
-last_edit_time_format: "%b %e %Y at %I:%M %p" # uses ruby's time format: https://ruby-doc.org/stdlib-2.7.0/libdoc/time/rdoc/Time.html
+last_edit_time_format: "%b %e %Y" # uses ruby's time format: https://ruby-doc.org/stdlib-2.7.0/libdoc/time/rdoc/Time.html
 
 
 
@@ -101,7 +131,7 @@ gh_edit_link: true # show or hide edit this page link
 gh_edit_link_text: "Edit this page on GitHub"
 gh_edit_repository: "https://github.com/ShipBlu/shipblu.github.io"
 gh_edit_branch: "main" # the branch that your docs is served from
-# gh_edit_source: docs # the source that your files originate from
+gh_edit_source: docs # the source that your files originate from
 gh_edit_view_mode: "tree" # "tree" or "edit" if you want the user to jump into the editor immediately
 
 # Color scheme currently only supports "dark", "light"/nil (default), or a custom scheme that you define
@@ -111,8 +141,6 @@ color_scheme: nil
 ga_tracking: G-CV04NXHZ3V
 ga_tracking_anonymize_ip: false # Use GDPR compliant Google Analytics settings (true/nil by default)
 
-plugins:
-  - jekyll-seo-tag
 
 kramdown:
   syntax_highlighter_opts:

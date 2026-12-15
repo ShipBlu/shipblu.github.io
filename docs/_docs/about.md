@@ -3,6 +3,7 @@ layout: page
 title: About
 permalink: /about/
 nav_order: 100
+last_modified_date: 2026-12-13
 ---
 
 # About
@@ -12,10 +13,11 @@ Please, visit our website at [https://shipblu.com](https://shipblu.com) to get c
 
 ### This Documentation
 
-This documentation is meant to be read by developers of existing clients of ShipBlu.
-Running code in this guide requires an API key from your merchant account with ShipBlu.
+This documentation is for merchants and developers who connect an online store to ShipBlu.
+Running the code in this guide requires an API key from your ShipBlu merchant account.
 
-If you want to sign up for a merchant account, visit our website at [https://shipblu.com](https://shipblu.com) to talk to our team.
+Don't have an account yet? [Create one here]({{ site.signup_url }}). It takes about two minutes;
+the [Create Your Account](/create-account) guide walks you through every step.
 
 ### Issues
 
