@@ -221,3 +221,7 @@ On the **Users** tab, each user gets one level per area of the app:
 | **No access** | Can't open the area |
 
 Access to invoices and payout details is granted separately from these levels.
+
+### Delete merchant account
+
+[Delete your Blu Business account](/merchant-app/delete-account) to see the steps in the app or request deletion without the app.
